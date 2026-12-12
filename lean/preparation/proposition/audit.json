@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The full additive submonoid is permitted, since its complement is empty and therefore finite. Each proper cofinite additive submonoid is also permitted.",
+      "clause": "numerical-semigroups",
+      "conclusion": "These are the domain conditions of the implication whose final conclusion is equality of the two submonoids.",
+      "definitions": "The additive submonoid type already requires zero and closure under addition. The finite sets are the respective complements in the nonnegative integers.",
+      "dependencies": "This clause uses Mathlib additive submonoids and finiteness of sets. The source definition is in section two on page two.",
+      "hypotheses": "Each of the two universally quantified submonoids is independently assumed to have finite complement.",
+      "nonvacuity": "The natural numbers themselves and the submonoid consisting of zero and all integers at least two meet the domain conditions.",
+      "quantifiers": "The outer universal binders range independently over both additive submonoids of the nonnegative integers.",
+      "scope_and_credit": "The domain is the one used by Casabella, D’Anna and García-Sánchez in the inclusion question, with no restriction on multiplicity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set is excluded by normalization. The submonoid and the full set of nonnegative integers both satisfy the defining conditions and may coincide.",
+      "clause": "normalized-ideals",
+      "conclusion": "The resulting family identifies the ideal classes with their uniquely normalized representatives, as in section three on page four.",
+      "definitions": "Containment of zero gives minimum zero for a subset of the nonnegative integers. The pointwise addition condition is exactly inclusion of the ideal plus the semigroup in the ideal.",
+      "dependencies": "The equivalence with the source uses the order on the nonnegative integers, commutativity of addition, cofiniteness and uniqueness of the zero-minimum translate.",
+      "hypotheses": "For a cofinite submonoid, a sufficiently large member translates any such nonnegative ideal into the submonoid, as required by the relative ideal definition on page three.",
+      "nonvacuity": "The submonoid itself contains zero and satisfies the pointwise closure condition by additive closure, so the ideal type always has an inhabitant.",
+      "quantifiers": "The definition is uniform in the underlying submonoid. For each candidate set, closure quantifies over every element of the ideal and every element of the submonoid.",
+      "scope_and_credit": "This is the family of normalized representatives defined by Casabella, D’Anna and García-Sánchez immediately before Proposition Three dot Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal ideals and the least and greatest ideals are in the scope of the universal pair test. It also applies when the poset has a single element.",
+      "clause": "inclusion-isomorphism",
+      "conclusion": "This clause supplies the poset isomorphism hypothesis of the equality implication in the direction stated in the paper.",
+      "definitions": "Each subtype carries a normalized ideal and its membership proof. Its underlying set is used for subset comparison. The equivalence is a bijection between subtypes.",
+      "dependencies": "The target uses Mathlib equivalences and subset relations plus the local normalized-ideal definition. Inclusion is evaluated on the underlying subsets.",
+      "hypotheses": "The Lean biconditional requires both preservation and reflection of set inclusion under the same bijection.",
+      "nonvacuity": "For any numerical semigroup the identity map on its normalized ideals gives a bijection satisfying the inclusion equivalence for every pair.",
+      "quantifiers": "An equivalence is assumed to exist between the two normalized-ideal types, and the inclusion equivalence holds for every ordered pair in the domain.",
+      "scope_and_credit": "The original authors expressly chose inclusion in the sentence immediately after their numbered Question Six dot Two. The numbered question uses the addition-induced order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The statement includes the case of the full submonoid on either side and permits the reflexive case of selecting the same semigroup twice.",
+      "clause": "semigroup-equality",
+      "conclusion": "The proposition concludes equality of the two numerical semigroups from the existence of an inclusion poset isomorphism.",
+      "definitions": "Equality of additive submonoids is extensional equality of their underlying subsets of the same ambient nonnegative integers.",
+      "dependencies": "The consequence uses equality in Mathlib and the local ideal families. The theorem from the later paper is literature credit and is not a Lean premise.",
+      "hypotheses": "The two complements are finite and there exists a bijective isomorphism of the normalized-ideal inclusion posets as specified by the preceding clauses.",
+      "nonvacuity": "Identity isomorphisms supply instances of the premise, including proper cofinite submonoids, and the equality ranges over the actual submonoids.",
+      "quantifiers": "The equality is demanded for every pair of numerical semigroups satisfying the poset isomorphism premise, independently of the choice of a witnessing map.",
+      "scope_and_credit": "Casabella, D’Anna and García-Sánchez posed this implication. The fixed bibliography credits the affirmative answer to Theorem Twelve in García-Sánchez’s later paper.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "663133cca29d485b653489ef0a0e42830c4fa23029c4cdaad57323a81e9d5f57",
+  "repository": "lean4human/L4H-20261212-192311-EFD4-NumericalSemigroupRecoveryFromIdealInclusion",
+  "reviewer_operation": "site-review-N_QqAHrhOMwp0Ei5qVpXQYVGx-SsRpnk2tpaMkw_zUU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source states the ambient definition on page two and identifies ideal classes with normalized representatives on page four. The question on page nineteen reuses the two semigroups and the equality conclusion of Question Six dot Two while expressly replacing its order by inclusion. The four clause pairs cover the domains, both cofiniteness hypotheses, the full definition of the normalized ideal types, preservation and reflection under a bijection, and literal equality of the semigroups. The neighboring algorithm question is a separate request.",
+  "source_digest": "39e4e5dc78e9949de069fa1f2056a99b32685558ad5ae5ba6062b397500f3f86",
+  "target_id": "proposition"
+}
