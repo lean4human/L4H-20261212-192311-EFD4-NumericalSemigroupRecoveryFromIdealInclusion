@@ -24,6 +24,30 @@
           "value": "这个问题询问规范化理想之间的包含关系能否确定整个数值半群。原论文说明了如何由包含关系确定亏格、重数和类型。"
         }
       },
+      "review": {
+        "boundary_cases": "The full additive submonoid of the nonnegative integers has empty complement and a single normalized ideal. The inclusion equivalence also allows equal source and target semigroups.",
+        "correspondence": {
+          "conclusion": "The claimed consequence is equality of the two additive submonoids as subsets of the nonnegative integers.",
+          "correspondence": "Over the nonnegative integers having minimum zero means containing zero. Stability under addition by each element of the semigroup means the set sum is contained in the ideal. Cofiniteness supplies the translate back into the semigroup required for relative ideals.",
+          "definitions": "The paper defines a numerical semigroup as a cofinite additive submonoid of the nonnegative integers. A normalized ideal is the unique representative of its translation class with minimum zero.",
+          "hypotheses": "The target quantifies over two additive submonoids with finite complements. The assumed bijection preserves and reflects inclusion for every pair of normalized ideals of the first semigroup.",
+          "reviewer": "site-review-N_QqAHrhOMwp0Ei5qVpXQYVGx-SsRpnk2tpaMkw_zUU",
+          "scope": "This is the separately stated inclusion-order reformulation immediately after Question Six dot Two. The Hasse diagram algorithm question that follows asks for a further deliverable.",
+          "source_statement": "Section six on page nineteen asks whether two numerical semigroups are equal when the ideal class posets obtained by using inclusion are isomorphic."
+        },
+        "dependencies": "The frozen statement uses Mathlib additive submonoids, finite sets, equivalences and subset relations, together with the local definition of normalized ideals.",
+        "domains": "The ambient elements are nonnegative integers, semigroups are additive submonoids, and ideals are subsets of those integers with the stated normalization and stability conditions.",
+        "evidence": {
+          "audit_sha256": "f078c7317d631df8f1654a238aa5d05130e563babeb806e64b40aa69dda4e55c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "663133cca29d485b653489ef0a0e42830c4fa23029c4cdaad57323a81e9d5f57"
+        },
+        "nonvacuity": "Every numerical semigroup is a normalized ideal of itself and admits the identity inclusion isomorphism. Proper numerical semigroups also exist, such as zero together with all integers at least two.",
+        "preparer": "site-publication-cf5d196231485a36de89d5619907580b5b09da0e",
+        "reviewer": "site-review-N_QqAHrhOMwp0Ei5qVpXQYVGx-SsRpnk2tpaMkw_zUU",
+        "source_sha256": "39e4e5dc78e9949de069fa1f2056a99b32685558ad5ae5ba6062b397500f3f86",
+        "target_digest": "56ff27e75067d6fc16636310ad1f38a636dafc59ac8377caf78b096531c31b82"
+      },
       "source": {
         "authors": [
           "Laura Casabella",
@@ -36,7 +60,7 @@
         "revision": "cf5d196231485a36de89d5619907580b5b09da0e",
         "sha256": "39e4e5dc78e9949de069fa1f2056a99b32685558ad5ae5ba6062b397500f3f86"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "56ff27e75067d6fc16636310ad1f38a636dafc59ac8377caf78b096531c31b82"
     }
   }
