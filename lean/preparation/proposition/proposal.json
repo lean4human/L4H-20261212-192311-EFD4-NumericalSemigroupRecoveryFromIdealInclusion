@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Both $S$ and $T$ are additive submonoids of the nonnegative integers with finite complement.",
+      "id": "numerical-semigroups",
+      "lean_fragment": "∀ S T : AddSubmonoid ℕ,\n    Set.Finite {n : ℕ | n ∉ S} →\n    Set.Finite {n : ℕ | n ∉ T} →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "These are the subsets $I\\subseteq\\mathbb N_0$ with $0\\in I$ and $I+S\\subseteq I$.",
+      "id": "normalized-ideals",
+      "lean_fragment": "def casabellaQ62NormalizedIdeals (S : AddSubmonoid ℕ) : Set (Set ℕ) :=\n  {I | 0 ∈ I ∧ ∀ a ∈ I, ∀ s ∈ S, a + s ∈ I}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A poset isomorphism is a bijection $f$ satisfying $I\\subseteq J$ if and only if $f(I)\\subseteq f(J)$.",
+      "id": "inclusion-isomorphism",
+      "lean_fragment": "∃ e : ↥(casabellaQ62NormalizedIdeals S) ≃ ↥(casabellaQ62NormalizedIdeals T),\n      ∀ I J : ↥(casabellaQ62NormalizedIdeals S),\n        I.val ⊆ J.val ↔ (e I).val ⊆ (e J).val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose that $(\\mathcal I_0(S),\\subseteq)$ and $(\\mathcal I_0(T),\\subseteq)$ are isomorphic as posets for two numerical semigroups $S$ and $T$. Must $S=T$?",
+      "id": "semigroup-equality",
+      "lean_fragment": "I.val ⊆ J.val ↔ (e I).val ⊆ (e J).val) →\n    S = T",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cf5d196231485a36de89d5619907580b5b09da0e",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement gives the affirmative implication for arbitrary numerical semigroups. A bijection preserving and reflecting inclusion on normalized ideals forces equality of the semigroups as subsets of the nonnegative integers.",
+      "credit": "Laura Casabella, Marco D’Anna and Pedro A. García-Sánchez posed the inclusion question on page nineteen of their paper on Apéry sets and ideal class monoids. The fixed bibliography records Pedro A. García-Sánchez’s affirmative answer in Theorem Twelve of his later paper on the isomorphism problem for ideal class monoids.",
+      "motivation": "The original article recovers genus, multiplicity and type from the inclusion order on normalized ideals. The question asks whether this order determines the entire numerical semigroup.",
+      "statement": "For a numerical semigroup $S$, let $\\mathcal I_0(S)$ be the set of its normalized ideals. These are the subsets $I\\subseteq\\mathbb N_0$ with $0\\in I$ and $I+S\\subseteq I$. Order $\\mathcal I_0(S)$ by inclusion.\n\nSuppose that $(\\mathcal I_0(S),\\subseteq)$ and $(\\mathcal I_0(T),\\subseteq)$ are isomorphic as posets for two numerical semigroups $S$ and $T$. Must $S=T$?",
+      "title": "Determining a numerical semigroup from the inclusion order of its normalized ideals"
+    },
+    "zh": {
+      "contribution": "形式命题对任意两个数值半群给出肯定方向。如果存在一个既保持又反映包含关系的规范化理想双射，则两个半群在非负整数中相等。",
+      "credit": "劳拉·卡萨贝拉、马尔科·丹纳和佩德罗·加西亚-桑切斯在研究阿佩里集与理想类幺半群的原论文第十九页提出了包含偏序追问。固定文献笔记将肯定答案定位于佩德罗·加西亚-桑切斯关于理想类幺半群同构问题的后续论文的定理十二。",
+      "motivation": "原论文从规范化理想的包含偏序恢复了数值半群的亏格、重数和类型。这个追问进一步询问该偏序能否确定整个数值半群。",
+      "statement": "设 $S$ 是数值半群，记 $\\mathcal I_0(S)$ 为 $S$ 的规范化理想全体。规范化理想是满足 $0\\in I$ 且 $I+S\\subseteq I$ 的子集 $I\\subseteq\\mathbb N_0$。在 $\\mathcal I_0(S)$ 上取包含偏序。\n\n设 $S$ 和 $T$ 是两个数值半群，且 $(\\mathcal I_0(S),\\subseteq)$ 与 $(\\mathcal I_0(T),\\subseteq)$ 作为偏序集同构。是否必有 $S=T$？",
+      "title": "由规范化理想的包含偏序确定数值半群"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-192311-EFD4-NumericalSemigroupRecoveryFromIdealInclusion",
+  "review_scope": {
+    "boundary_cases": "The full additive submonoid of the nonnegative integers has empty complement and a single normalized ideal. The inclusion equivalence also allows equal source and target semigroups.",
+    "correspondence": {
+      "conclusion": "The claimed consequence is equality of the two additive submonoids as subsets of the nonnegative integers.",
+      "correspondence": "Over the nonnegative integers having minimum zero means containing zero. Stability under addition by each element of the semigroup means the set sum is contained in the ideal. Cofiniteness supplies the translate back into the semigroup required for relative ideals.",
+      "definitions": "The paper defines a numerical semigroup as a cofinite additive submonoid of the nonnegative integers. A normalized ideal is the unique representative of its translation class with minimum zero.",
+      "hypotheses": "The target quantifies over two additive submonoids with finite complements. The assumed bijection preserves and reflects inclusion for every pair of normalized ideals of the first semigroup.",
+      "reviewer": "site-review-N_QqAHrhOMwp0Ei5qVpXQYVGx-SsRpnk2tpaMkw_zUU",
+      "scope": "This is the separately stated inclusion-order reformulation immediately after Question Six dot Two. The Hasse diagram algorithm question that follows asks for a further deliverable.",
+      "source_statement": "Section six on page nineteen asks whether two numerical semigroups are equal when the ideal class posets obtained by using inclusion are isomorphic."
+    },
+    "dependencies": "The frozen statement uses Mathlib additive submonoids, finite sets, equivalences and subset relations, together with the local definition of normalized ideals.",
+    "domains": "The ambient elements are nonnegative integers, semigroups are additive submonoids, and ideals are subsets of those integers with the stated normalization and stability conditions.",
+    "nonvacuity": "Every numerical semigroup is a normalized ideal of itself and admits the identity inclusion isomorphism. Proper numerical semigroups also exist, such as zero together with all integers at least two.",
+    "preparer": "site-publication-cf5d196231485a36de89d5619907580b5b09da0e",
+    "reviewer": "site-review-N_QqAHrhOMwp0Ei5qVpXQYVGx-SsRpnk2tpaMkw_zUU",
+    "source_sha256": "39e4e5dc78e9949de069fa1f2056a99b32685558ad5ae5ba6062b397500f3f86",
+    "target_digest": "56ff27e75067d6fc16636310ad1f38a636dafc59ac8377caf78b096531c31b82"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Laura Casabella",
+      "Marco D’Anna",
+      "Pedro A. García-Sánchez"
+    ],
+    "locator": "Section 6, p. 19 (printed and PDF), the unnumbered inclusion-order question immediately after Question 6.2.",
+    "path": "README.md",
+    "prior_credit": "Casabella, D’Anna, and García-Sánchez posed the question and derived genus, multiplicity, and type from the inclusion order in Proposition 4.17 and Remark 4.18. Pedro A. García-Sánchez gave an affirmative answer to the full inclusion-order question in Theorem 12 of arXiv:2311.15265v2.",
+    "revision": "cf5d196231485a36de89d5619907580b5b09da0e",
+    "sha256": "39e4e5dc78e9949de069fa1f2056a99b32685558ad5ae5ba6062b397500f3f86"
+  },
+  "source_digest": "39e4e5dc78e9949de069fa1f2056a99b32685558ad5ae5ba6062b397500f3f86",
+  "sources": {
+    "README.md": {
+      "sha256": "39e4e5dc78e9949de069fa1f2056a99b32685558ad5ae5ba6062b397500f3f86"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The ideals of `S` with minimum zero, represented as subsets of `ℕ`. -/\ndef casabellaQ62NormalizedIdeals (S : AddSubmonoid ℕ) : Set (Set ℕ) :=\n  {I | 0 ∈ I ∧ ∀ a ∈ I, ∀ s ∈ S, a + s ∈ I}\n\n/-- The inclusion-order variant immediately following Question 6.2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ S T : AddSubmonoid ℕ,\n    Set.Finite {n : ℕ | n ∉ S} →\n    Set.Finite {n : ℕ | n ∉ T} →\n    (∃ e : ↥(casabellaQ62NormalizedIdeals S) ≃ ↥(casabellaQ62NormalizedIdeals T),\n      ∀ I J : ↥(casabellaQ62NormalizedIdeals S),\n        I.val ⊆ J.val ↔ (e I).val ⊆ (e J).val) →\n    S = T\n",
+    "state": "preparing",
+    "target_digest": "56ff27e75067d6fc16636310ad1f38a636dafc59ac8377caf78b096531c31b82"
+  },
+  "target_id": "proposition"
+}
