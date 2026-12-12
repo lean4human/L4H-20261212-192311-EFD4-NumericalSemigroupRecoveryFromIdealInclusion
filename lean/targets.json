@@ -9,5 +9,35 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-192311-EFD4-NumericalSemigroupRecoveryFromIdealInclusion",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a numerical semigroup $S$, let $\\mathcal I_0(S)$ be the set of its normalized ideals. These are the subsets $I\\subseteq\\mathbb N_0$ with $0\\in I$ and $I+S\\subseteq I$. Order $\\mathcal I_0(S)$ by inclusion.\n\nSuppose that $(\\mathcal I_0(S),\\subseteq)$ and $(\\mathcal I_0(T),\\subseteq)$ are isomorphic as posets for two numerical semigroups $S$ and $T$. Must $S=T$?",
+          "title": "Determining a numerical semigroup from the inclusion order of its normalized ideals",
+          "value": "The question asks whether the inclusion relations among normalized ideals determine the whole numerical semigroup. The original paper shows how these relations determine its genus, multiplicity, and type."
+        },
+        "zh": {
+          "statement": "设 $S$ 是数值半群，记 $\\mathcal I_0(S)$ 为 $S$ 的规范化理想全体。规范化理想是满足 $0\\in I$ 且 $I+S\\subseteq I$ 的子集 $I\\subseteq\\mathbb N_0$。在 $\\mathcal I_0(S)$ 上取包含偏序。\n\n设 $S$ 和 $T$ 是两个数值半群，且 $(\\mathcal I_0(S),\\subseteq)$ 与 $(\\mathcal I_0(T),\\subseteq)$ 作为偏序集同构。是否必有 $S=T$？",
+          "title": "由规范化理想的包含偏序确定数值半群",
+          "value": "这个问题询问规范化理想之间的包含关系能否确定整个数值半群。原论文说明了如何由包含关系确定亏格、重数和类型。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Laura Casabella",
+          "Marco D’Anna",
+          "Pedro A. García-Sánchez"
+        ],
+        "locator": "Section 6, p. 19 (printed and PDF), the unnumbered inclusion-order question immediately after Question 6.2.",
+        "path": "README.md",
+        "prior_credit": "Casabella, D’Anna, and García-Sánchez posed the question and derived genus, multiplicity, and type from the inclusion order in Proposition 4.17 and Remark 4.18. Pedro A. García-Sánchez gave an affirmative answer to the full inclusion-order question in Theorem 12 of arXiv:2311.15265v2.",
+        "revision": "cf5d196231485a36de89d5619907580b5b09da0e",
+        "sha256": "39e4e5dc78e9949de069fa1f2056a99b32685558ad5ae5ba6062b397500f3f86"
+      },
+      "state": "preparing",
+      "target_digest": "56ff27e75067d6fc16636310ad1f38a636dafc59ac8377caf78b096531c31b82"
+    }
+  }
 }
